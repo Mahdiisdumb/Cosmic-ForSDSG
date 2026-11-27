@@ -15,10 +15,10 @@ self.__dynamic$config = {
   assets: {
     prefix: '/dy/',
     files: {
-      handler: 'handler.js?v=4',
-      client: 'client.js?v=4',
-      worker: 'worker.js?v=4',
-      config: 'config.js?v=4',
+      handler: 'handler.js?v=6',
+      client: 'client.js?v=6',
+      worker: 'worker.js?v=6',
+      config: 'config.js?v=6',
       inject: ''
     }
   },

@@ -1,15 +1,15 @@
 const iframe = document.getElementById('ifra')
 
-if (navigator.userAgent.includes('Chrome')) {
-  window.addEventListener('resize', function () {
-    navigator.keyboard.lock(['Escape'])
-  })
-}
 
 // Iframe
 window.onload = function () {
   let GoUrl = sessionStorage.getItem('GoUrl')
   let dyValue = localStorage.getItem('dy')
+
+  if (!GoUrl) {
+    console.warn('[Cosmic] No destination URL was found in this tab session.')
+    return
+  }
 
   if (!GoUrl.startsWith('/e/')) {
     if (dyValue === 'true' || dyValue === 'auto') {
@@ -37,19 +37,31 @@ function decodeXor(input) {
   )
 }
 
-function iframeLoad() {
-  if (document.readyState === 'complete') {
-    const website = iframe.contentWindow?.location.href.replace(window.location.origin, '')
+window.iframeLoad = function iframeLoad() {
+  if (!iframe || document.readyState !== 'complete') return
 
-    if (website.includes('/a/')) {
-      const website = iframe.contentWindow?.location.href.replace(window.location.origin, '').replace('/a/', '')
-      document.getElementById('is').value = decodeXor(website)
-      localStorage.setItem('decoded', decodeXor(website))
-    } else if (website.includes('/a/q/')) {
-      const website = iframe.contentWindow?.location.href.replace(window.location.origin, '').replace('/a/q/', '')
-      document.getElementById('is').value = decodeXor(website)
-      localStorage.setItem('decoded', decodeXor(website))
+  try {
+    const currentUrl = iframe.contentWindow?.location.href
+    if (!currentUrl) return
+
+    const pathname = new URL(currentUrl).pathname
+    let encoded = ''
+
+    if (pathname.startsWith('/a/q/')) {
+      encoded = pathname.slice('/a/q/'.length)
+    } else if (pathname.startsWith('/a/')) {
+      encoded = pathname.slice('/a/'.length)
     }
+
+    if (!encoded) return
+
+    const decoded = decodeXor(encoded)
+    const address = document.getElementById('is')
+
+    if (address) address.value = decoded
+    localStorage.setItem('decoded', decoded)
+  } catch (error) {
+    console.debug('[Cosmic] Iframe URL is not readable from this page.', error)
   }
 }
 

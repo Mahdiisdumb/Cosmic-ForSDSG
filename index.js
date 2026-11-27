@@ -27,6 +27,12 @@ const MAX_PATH_LENGTH = 2048
 
 app.disable('x-powered-by')
 
+app.use((req, res, next) => {
+  res.setHeader('X-Frame-Options', 'SAMEORIGIN')
+  res.setHeader('X-Content-Type-Options', 'nosniff')
+  next()
+})
+
 if (config.challenge) {
   app.use(
     basicAuth({
