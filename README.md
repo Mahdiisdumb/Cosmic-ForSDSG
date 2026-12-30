@@ -1,3 +1,5 @@
+> **© 2026 Mahdi Studios (mahdiisdumb) — View Only / All Rights Reserved.**
+
 <div align="center">
     <h1>Cosmic</h1>
     <p>Cosmic is a web proxy with a Clean and Sleek UI and easy to use menus.</p>
